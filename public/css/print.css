@@ -1,0 +1,20 @@
+@media print {
+  body * { visibility: hidden !important; }
+  #printArea, #printArea * { visibility: visible !important; }
+  #printArea {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+    width: 100% !important;
+    padding: 24px !important;
+    background: white !important;
+  }
+  .receipt-header-logo { font-family: Arial Black, sans-serif; font-size: 28px; }
+  .receipt-header-logo span { color: #E31E24; }
+  .receipt-table th {
+    background: #111 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .receipt-totals-row.grand { color: #E31E24 !important; font-weight: 900; }
+}

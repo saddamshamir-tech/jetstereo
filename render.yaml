@@ -1,0 +1,29 @@
+# ══════════════════════════════════════════════════════════════
+# render.yaml — Blueprint de despliegue automático en Render.com
+# Sube este archivo a tu repositorio y Render lo detecta solo
+# ══════════════════════════════════════════════════════════════
+
+services:
+  # ── WEB SERVICE (Node.js) ──────────────────────────────────
+  - type: web
+    name: jetstereo-shop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true          # Render genera un valor seguro automáticamente
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jetstereo-db         # Referencia a la DB definida abajo
+          property: connectionString
+
+# ── POSTGRESQL DATABASE ────────────────────────────────────────
+databases:
+  - name: jetstereo-db
+    plan: free
+    databaseName: jetstereo
+    user: jetstereo_user

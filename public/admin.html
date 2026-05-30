@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetstereo — Panel Administrador</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E31E24'/%3E%3Ctext x='50%25' y='70%25' font-size='20' text-anchor='middle' fill='white' font-family='Arial Black'%3EJ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="admin-page">
+
+  <!-- ── ADMIN HEADER ── -->
+  <header class="admin-header">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="admin-title">JET<span>STEREO</span> <span style="color:rgba(255,255,255,0.4);font-size:18px;">|</span> <span style="font-size:20px;color:rgba(255,255,255,0.8);">PANEL ADMIN</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <div style="width:10px;height:10px;background:#16a34a;border-radius:50%;box-shadow:0 0 6px #16a34a;"></div>
+        <span style="color:rgba(255,255,255,0.7);" id="adminEmailLabel"></span>
+      </div>
+      <a href="/store.html" style="background:rgba(255,255,255,0.08);color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Ir a la Tienda
+      </a>
+      <button onclick="logout()" style="background:var(--red);color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h6a2 2 0 012 2v1"/></svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <!-- ── ADMIN MAIN ── -->
+  <main class="admin-main">
+
+    <!-- STATS -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-val" id="statOrders">—</div><div class="stat-label">Total Pedidos</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="statRevenue">—</div><div class="stat-label">Ingresos Totales</div></div>
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-val" id="statUsers">—</div><div class="stat-label">Usuarios Registrados</div></div>
+      <div class="stat-card"><div class="stat-icon">🗓️</div><div class="stat-val" id="statToday">—</div><div class="stat-label">Pedidos Hoy</div></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('orders', this)">📋 Pedidos</button>
+      <button class="tab-btn" onclick="switchTab('users', this)">👥 Usuarios</button>
+    </div>
+
+    <!-- TAB: ORDERS -->
+    <div class="tab-pane active" id="tabOrders">
+
+      <!-- FILTERS -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>🔍 Buscar usuario</label>
+          <input type="text" id="filterUser" placeholder="correo@ejemplo.com">
+        </div>
+        <div class="filter-group">
+          <label>📅 Fecha desde</label>
+          <input type="date" id="filterFrom">
+        </div>
+        <div class="filter-group">
+          <label>📅 Fecha hasta</label>
+          <input type="date" id="filterTo">
+        </div>
+        <div class="filter-group">
+          <label>📌 Estado</label>
+          <select id="filterStatus">
+            <option value="">Todos los estados</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="filter-group" style="display:flex;gap:8px;align-items:flex-end;">
+          <button class="btn-filter" onclick="loadOrders()">Buscar</button>
+          <button class="btn-reset" onclick="resetFilters()">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- ORDERS TABLE -->
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <h3>Reporte de Pedidos</h3>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="table-count" id="ordersCount">Cargando...</span>
+            <button onclick="exportCSV()" style="background:var(--success);color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Exportar CSV
+            </button>
+          </div>
+        </div>
+        <div class="overflow-auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>N° Factura</th>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>DNI</th>
+                <th>Productos</th>
+                <th>Subtotal</th>
+                <th>ISV</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="11" style="text-align:center;padding:40px;color:var(--gray);">
+                <div class="spinner" style="margin:0 auto 12px;"></div>Cargando pedidos...
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: USERS -->
+    <div class="tab-pane" id="tabUsers">
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <h3>Usuarios Registrados</h3>
+          <span class="table-count" id="usersCount">Cargando...</span>
+        </div>
+        <div class="overflow-auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Correo Electrónico</th>
+                <th>Teléfono</th>
+                <th>DNI</th>
+                <th>Rol</th>
+                <th>Registro</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--gray);">
+                <div class="spinner" style="margin:0 auto 12px;"></div>Cargando usuarios...
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════ ORDER DETAIL MODAL ══════════ -->
+<div class="modal-overlay" id="orderDetailModal">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-header">
+      <h3 id="orderDetailTitle">Detalle del Pedido</h3>
+      <button class="btn-close" onclick="closeModal('orderDetailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="orderDetailBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

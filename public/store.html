@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetstereo — Tienda Online</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css">
+  <link rel="stylesheet" href="css/print.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E31E24'/%3E%3Ctext x='50%25' y='70%25' font-size='20' text-anchor='middle' fill='white' font-family='Arial Black'%3EJ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ════════════════════ STORE PAGE ════════════════════ -->
+<div class="store-page">
+
+  <!-- ── HEADER ── -->
+  <header class="store-header">
+    <div class="header-top">
+      <!-- Logo -->
+      <div class="logo-text">JET<span>STEREO</span></div>
+
+      <!-- Search -->
+      <div class="header-search">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+
+        <!-- User dropdown -->
+        <div class="user-dropdown">
+          <button class="header-user" id="userMenuBtn" style="background:none;border:none;color:white;cursor:pointer;display:flex;align-items:center;gap:8px;">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userEmailLabel" style="font-size:13px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="userDropdown">
+            <button onclick="openHistory()">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Mis Compras
+            </button>
+            <button onclick="document.getElementById('userDropdown').classList.remove('open');openModal('termsModal')">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Términos de Entrega
+            </button>
+            <div class="dropdown-divider"></div>
+            <button onclick="logout()">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h6a2 2 0 012 2v1"/></svg>
+              Cerrar Sesión
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart -->
+        <button class="header-icon-btn" onclick="toggleCart()" title="Carrito">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Category nav -->
+    <nav class="header-nav" id="categoryNav">
+      <button class="nav-cat active" data-cat="all">Todos</button>
+      <button class="nav-cat" data-cat="Televisores">📺 Televisores</button>
+      <button class="nav-cat" data-cat="Celulares">📱 Celulares</button>
+      <button class="nav-cat" data-cat="Gaming">🎮 Gaming</button>
+      <button class="nav-cat" data-cat="Laptops">💻 Laptops</button>
+      <button class="nav-cat" data-cat="Tablets">📟 Tablets</button>
+      <button class="nav-cat" data-cat="Audio">🎧 Audio</button>
+      <button class="nav-cat" data-cat="Electrodomésticos">🏠 Electrodomésticos</button>
+      <button class="nav-cat" data-cat="Climatización">❄️ Climatización</button>
+      <button class="nav-cat" data-cat="Cocina">🍳 Cocina</button>
+      <button class="nav-cat" data-cat="Wearables">⌚ Wearables</button>
+      <button class="nav-cat" data-cat="Fotografía">📷 Fotografía</button>
+      <button class="nav-cat" data-cat="Monitores">🖥️ Monitores</button>
+      <button class="nav-cat" data-cat="Drones">🚁 Drones</button>
+    </nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h1>Tecnología al<br><span>Mejor Precio</span></h1>
+      <p>Los mejores productos de las marcas que más te gustan, ahora en tu hogar con solo un mensaje.</p>
+    </div>
+    <div class="hero-badge">ENVÍO GRATIS<br>TEGUCIGALPA & SPS</div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <main class="store-main">
+    <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">Todos los Productos</h2>
+      <span class="section-count" id="sectionCount"></span>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;">
+        <div class="spinner"></div>
+        <p class="loading-text">Cargando productos...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="store-footer">
+    <strong>JETSTEREO</strong> Honduras · Todos los derechos reservados © 2024 · Tecnología al mejor precio
+    &nbsp;·&nbsp;
+    <a onclick="openModal('termsModal')" style="color:var(--red);cursor:pointer;font-weight:700;text-decoration:underline;">
+      📦 Términos de Entrega
+    </a>
+  </footer>
+
+</div>
+
+<!-- ══════════ CART SIDEBAR ══════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Mi Carrito</h3>
+    <button class="btn-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal:</span><span id="cartSubtotal">L. 0.00</span></div>
+    <div class="cart-tax"><span>ISV (15%):</span><span id="cartTax">L. 0.00</span></div>
+    <div class="cart-total"><span>TOTAL:</span><span id="cartTotal">L. 0.00</span></div>
+    <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Comprar por WhatsApp
+    </button>
+    <button class="btn-clear-cart" onclick="clearCart()">🗑️ Vaciar carrito</button>
+  </div>
+</aside>
+
+<!-- ══════════ PRODUCT DETAIL MODAL ══════════ -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="detailModalTitle">Detalle del Producto</h3>
+      <button class="btn-close" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<!-- ══════════ HISTORY MODAL ══════════ -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal" style="max-width:800px;">
+    <div class="modal-header">
+      <h3>📋 Mis Compras Realizadas</h3>
+      <button class="btn-close" onclick="closeModal('historyModal')">✕</button>
+    </div>
+    <div class="modal-body" id="historyBody">
+      <div class="spinner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RECEIPT MODAL ══════════ -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <h3>🧾 Recibo / Factura</h3>
+      <button class="btn-close" onclick="closeModal('receiptModal')">✕</button>
+    </div>
+    <div class="modal-body" id="receiptBody"></div>
+  </div>
+</div>
+
+<!-- ══════════ TÉRMINOS Y CONDICIONES MODAL ══════════ -->
+<div class="modal-overlay" id="termsModal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <h3>📦 Términos y Condiciones — Entregas a Domicilio</h3>
+      <button class="btn-close" onclick="closeModal('termsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <p style="font-size:14px;color:var(--gray);margin-bottom:24px;line-height:1.7;">
+        Al realizar una compra en <strong>Jetstereo Honduras</strong>, el cliente acepta
+        los siguientes términos y condiciones aplicables al servicio de entrega a domicilio.
+      </p>
+
+      <!-- TÉRMINO 1 -->
+      <div style="display:flex;gap:16px;margin-bottom:20px;padding:18px;background:var(--bg);border-radius:var(--radius);border-left:4px solid var(--red);">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;">📅</div>
+        <div>
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--dark);">1. Tiempo de Entrega</h4>
+          <p style="font-size:13px;color:var(--gray);line-height:1.7;">
+            Las entregas se realizan en un plazo de <strong>3 a 7 días hábiles</strong> después
+            de la confirmación del pedido, dependiendo de la disponibilidad del producto y la
+            zona geográfica del cliente. Para entregas en Tegucigalpa y San Pedro Sula el plazo
+            estándar es de 1 a 3 días hábiles.
+          </p>
+        </div>
+      </div>
+
+      <!-- TÉRMINO 2 -->
+      <div style="display:flex;gap:16px;margin-bottom:20px;padding:18px;background:var(--bg);border-radius:var(--radius);border-left:4px solid var(--red);">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;">🗺️</div>
+        <div>
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--dark);">2. Cobertura de Entrega</h4>
+          <p style="font-size:13px;color:var(--gray);line-height:1.7;">
+            El servicio de entrega a domicilio cubre las principales ciudades de Honduras,
+            incluyendo <strong>Tegucigalpa, San Pedro Sula, La Ceiba, Choloma, El Progreso
+            y Comayagua</strong>. Para zonas fuera de estas áreas, el cliente deberá coordinar
+            el recojo en la tienda más cercana o consultar disponibilidad de envío especial.
+          </p>
+        </div>
+      </div>
+
+      <!-- TÉRMINO 3 -->
+      <div style="display:flex;gap:16px;margin-bottom:20px;padding:18px;background:var(--bg);border-radius:var(--radius);border-left:4px solid var(--red);">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;">📦</div>
+        <div>
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--dark);">3. Estado del Producto al Recibir</h4>
+          <p style="font-size:13px;color:var(--gray);line-height:1.7;">
+            El cliente debe <strong>revisar el estado del empaque y el producto</strong> al momento
+            de la entrega, antes de firmar cualquier documento de recepción. Si el producto presenta
+            daños visibles, el cliente tiene derecho a rechazar la entrega. Una vez firmada la
+            recepción, Jetstereo no se hace responsable por daños físicos externos al producto.
+          </p>
+        </div>
+      </div>
+
+      <!-- TÉRMINO 4 -->
+      <div style="display:flex;gap:16px;margin-bottom:20px;padding:18px;background:var(--bg);border-radius:var(--radius);border-left:4px solid var(--red);">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;">🔄</div>
+        <div>
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--dark);">4. Política de Cambios y Devoluciones</h4>
+          <p style="font-size:13px;color:var(--gray);line-height:1.7;">
+            Los productos pueden devolverse dentro de los <strong>7 días calendario</strong> siguientes
+            a la fecha de entrega, siempre que estén en su empaque original, sin uso y con todos sus
+            accesorios. Productos de consumibles, software y artículos con sello de seguridad roto
+            <strong>no son elegibles para devolución</strong>. El cliente asume el costo de envío
+            de retorno salvo que el defecto sea imputable a Jetstereo.
+          </p>
+        </div>
+      </div>
+
+      <!-- TÉRMINO 5 -->
+      <div style="display:flex;gap:16px;margin-bottom:8px;padding:18px;background:var(--bg);border-radius:var(--radius);border-left:4px solid var(--red);">
+        <div style="width:40px;height:40px;background:var(--red);border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;">💳</div>
+        <div>
+          <h4 style="font-size:15px;font-weight:800;margin-bottom:6px;color:var(--dark);">5. Confirmación y Pago del Pedido</h4>
+          <p style="font-size:13px;color:var(--gray);line-height:1.7;">
+            El pedido se considera <strong>confirmado oficialmente</strong> una vez que el asesor
+            de ventas de Jetstereo contacte al cliente vía WhatsApp para validar disponibilidad,
+            dirección de entrega y método de pago. Los métodos aceptados son: transferencia bancaria,
+            pago en caja en tienda, tarjeta de crédito/débito y pago contra entrega (sujeto a zona).
+            Jetstereo se reserva el derecho de cancelar pedidos con información incompleta o incorrecta.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;padding:14px;background:#fff3cd;border-radius:var(--radius-sm);border:1px solid #ffc107;font-size:13px;color:#856404;">
+        ⚠️ <strong>Nota:</strong> Estos términos están sujetos a cambios sin previo aviso.
+        Para consultas sobre tu pedido, contáctanos vía WhatsApp al <strong>(504) 2233-0000</strong>
+        en horario de lunes a sábado de 8:00 a.m. a 6:00 p.m.
+      </div>
+
+      <button class="btn btn-primary" onclick="closeModal('termsModal')" style="margin-top:20px;">
+        ✓ Entendido
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Print area (hidden) -->
+<div id="printArea" style="display:none;"></div>
+
+<script src="js/store.js"></script>
+</body>
+</html>
